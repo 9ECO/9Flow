@@ -1,5 +1,7 @@
 # 9Flow
 
+🇬🇧 **English** · [🇨🇳 简体中文](docs/i18n/README.zh-CN.md) · [🇯🇵 日本語](docs/i18n/README.ja.md) · [🇰🇷 한국어](docs/i18n/README.ko.md) · [🇪🇸 Español](docs/i18n/README.es.md) · [🇧🇷 Português (Brasil)](docs/i18n/README.pt-BR.md) · [🇷🇺 Русский](docs/i18n/README.ru.md) · [🇩🇪 Deutsch](docs/i18n/README.de.md) · [🇫🇷 Français](docs/i18n/README.fr.md) · [🇻🇳 Tiếng Việt](docs/i18n/README.vi.md) · [🇮🇩 Bahasa Indonesia](docs/i18n/README.id.md)
+
 **Teach your browser once, run it every day.**
 
 9Flow is a free, open-source browser for automating work on websites, written in Rust and built for the community. Show it a task once, save the steps as a flow, and run that flow again whenever you need it. Its mission is to turn manual steps into automatic, accurate ones, and to use fewer AI tokens on later runs.
