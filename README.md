@@ -124,7 +124,7 @@ When collecting data about people or companies, follow each site's terms and the
 
 ## Community
 
-9Flow is a community project, not a commercial product. Ideas, bug reports, and contributions are welcome through [GitHub Issues](https://github.com/modoro-digital/9Flow/issues) and pull requests.
+9Flow is a community project, not a commercial product. Ideas, bug reports, and contributions are welcome through [GitHub Issues](https://github.com/9ECO/9Flow/issues) and pull requests.
 
 ## Development
 

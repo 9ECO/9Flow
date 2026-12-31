@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.99"
 license = "MIT"
 description = "An AI browser on the Servo engine, with visible agents working in parallel tabs"
-repository = "https://github.com/modoro-digital/9Flow"
+repository = "https://github.com/9ECO/9Flow"
 publish = false
 
 [[bin]]
