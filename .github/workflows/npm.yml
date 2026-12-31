@@ -1,0 +1,71 @@
+# Builds 9Flow.app for both kinds of Mac and packs it for npm. A tag such as v0.1.0 also hands the packages to npm,
+# where a maintainer approves them. See docs/npm.md.
+name: npm
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: ["npm/**", "scripts/bundle-mac.sh", ".github/workflows/npm.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pack:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { cpu: arm64, runner: macos-15 }
+          - { cpu: x64, runner: macos-15-intel }
+    runs-on: ${{ matrix.runner }}
+    env:
+      # What Servo supports. Without it, the C++ parts would need the macOS of the build machine.
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check that the tag is the version
+        if: github.ref_type == 'tag'
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: scripts/bundle-mac.sh
+      - run: node npm/pack.mjs
+      - run: npm/smoke-test.sh
+      - run: ls -lh target/npm/*.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-${{ matrix.cpu }}
+          path: target/npm/*.tgz
+          if-no-files-found: error
+
+  stage:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # how npm knows this workflow, instead of a token
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: packs
+      - run: npm install -g npm@12
+      - name: Hand over to npm, the apps before the launcher that needs them
+        run: |
+          for pack in packs/npm-*/9eco-9flow-darwin-*.tgz packs/npm-arm64/9flow-*.tgz; do
+            npm stage publish "./$pack" --access public
+          done
