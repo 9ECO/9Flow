@@ -67,5 +67,8 @@ jobs:
       - name: Hand over to npm, the apps before the launcher that needs them
         run: |
           for pack in packs/npm-*/9eco-9flow-darwin-*.tgz packs/npm-arm64/9flow-*.tgz; do
+            id=$(tar xzOf "$pack" package/package.json | jq -r '.name + "@" + .version')
+            # So that a run can be repeated, and the first version, staged by hand, can still get its tag.
+            if [ -n "$(npm view "$id" version 2>/dev/null)" ]; then echo "$id is on npm already"; continue; fi
             npm stage publish "./$pack" --access public
           done

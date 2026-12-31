@@ -30,7 +30,7 @@ for package in 9flow @9eco/9flow-darwin-arm64 @9eco/9flow-darwin-x64; do
 done
 ```
 
-The workflow then needs no npm token.
+The workflow then needs no npm token. Tag the first version too, once it is live: the list of parts in the app links to the source under that tag.
 
 ## Try the packages without npm
 
