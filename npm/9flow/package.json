@@ -1,0 +1,14 @@
+{
+  "name": "9flow",
+  "version": "0.0.0",
+  "description": "A browser you teach once and run every day. For people, and for AI agents over MCP or the command line.",
+  "keywords": ["browser", "automation", "ai", "agent", "mcp", "mcp-server", "servo", "macos"],
+  "license": "MIT",
+  "homepage": "https://github.com/9ECO/9Flow#readme",
+  "bugs": { "url": "https://github.com/9ECO/9Flow/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/9ECO/9Flow.git" },
+  "bin": { "9flow": "bin/9flow.js" },
+  "files": ["bin"],
+  "engines": { "node": ">=18" },
+  "os": ["darwin"]
+}

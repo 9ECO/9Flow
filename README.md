@@ -8,7 +8,7 @@
 
 9Flow was previously named 9Agent.
 
-> **Status:** early prototype, macOS only so far, built from source. Windows is planned. [Try the prototype](#try-the-prototype) says what works today.
+> **Status:** early prototype, macOS only so far. Windows is planned. [Try the prototype](#try-the-prototype) says what works today.
 
 ## How it works
 
@@ -26,6 +26,15 @@
 - **Local data:** keep flows and reports on your device. Pages that an agent reads are sent to the AI model you choose.
 
 ## Try the prototype
+
+On a Mac with [Node.js](https://nodejs.org):
+
+```bash
+npm install -g 9flow
+9flow
+```
+
+Or build it yourself, as below.
 
 9Flow is its own browser on [Servo](https://servo.org), a web engine written mainly in Rust. It does not use Chromium. Servo is still young, so some websites look wrong or do not work.
 
@@ -83,7 +92,7 @@ Your flows, reports and settings are in `~/Library/Application Support/9Flow`. `
 
 ## Use it from another agent
 
-Agents on your computer, such as Claude Code or Codex, can use your 9Flow: list and run your flows, study a website, make a flow, test it, repair a step and schedule it. They work in the 9Flow that is running, or start one, so they share its window, your sign-ins and your decisions. Build it first with `cargo build`, then choose one way or both:
+Agents on your computer, such as Claude Code or Codex, can use your 9Flow: list and run your flows, study a website, make a flow, test it, repair a step and schedule it. They work in the 9Flow that is running, or start one, so they share its window, your sign-ins and your decisions. With 9Flow installed from npm, `claude mcp add 9flow -- 9flow mcp` is enough. If you built it yourself, choose one way or both:
 
 ```bash
 # as an MCP server
@@ -107,7 +116,7 @@ target/debug/9flow help
 ### Planned
 
 - **Running other agents inside 9Flow:** you connect the agents you already use and run them in the browser.
-- **Windows,** and an app to download instead of building it.
+- **Windows.**
 
 ## Use cases
 
@@ -130,7 +139,7 @@ When collecting data about people or companies, follow each site's terms and the
 
 ## Development
 
-9Flow uses [Rust](https://www.rust-lang.org/tools/install) and Cargo. See [Try the prototype](#try-the-prototype) to build it. Run `cargo test` and `cargo clippy` before sending a change. What was decided, tested and left open is in [docs/uss/servo-prototype.md](docs/uss/servo-prototype.md).
+9Flow uses [Rust](https://www.rust-lang.org/tools/install) and Cargo. See [Try the prototype](#try-the-prototype) to build it. Run `cargo test` and `cargo clippy` before sending a change. What was decided, tested and left open is in [docs/uss/servo-prototype.md](docs/uss/servo-prototype.md). How a version gets to npm is in [docs/npm.md](docs/npm.md).
 
 ## License
 
